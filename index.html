@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>War Colaps — карта</title>
+<meta name="description" content="War Colaps: интерактивная карта военных конфликтов мира">
+<meta name="claude:search" content="Сайт проекта War Colaps: ссылка на интерактивную карту War Colaps Map Studio, рассказ о проекте и ссылки на Telegram-канал и аккаунт в X. Тёмный стиль в духе военной карты.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Onest:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#E4E2D8; --ink:#1E2420; --muted:#59605A; --line:#BDBAAB; --accent:#B3361F; --accent-ink:#fff; --panel:#F1EFE6;
+  --display:"Oswald","Arial Narrow",Impact,sans-serif; --body:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#161A17; --ink:#E7E5DA; --muted:#9AA19A; --line:#323833; --accent:#E8583F; --accent-ink:#161A17; --panel:#1E231F; color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#161A17; --ink:#E7E5DA; --muted:#9AA19A; --line:#323833; --accent:#E8583F; --accent-ink:#161A17; --panel:#1E231F; color-scheme:dark;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-text-size-adjust:100%}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+header{padding:34px 0 22px}
+h1{font:700 clamp(54px,17vw,140px)/0.9 var(--display);text-transform:uppercase;letter-spacing:-0.01em;margin:0 0 14px}
+.lead{max-width:30em;margin:0;color:var(--muted);font-size:clamp(17px,3vw,20px)}
+.mapbox{border:2px solid var(--ink);background:var(--panel);margin:10px 0 16px}
+.mapcta{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:46vh;padding:24px;color:var(--ink);background:repeating-linear-gradient(0deg,transparent 0 39px,var(--line) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,var(--line) 39px 40px)}
+.mapcta b{font:700 clamp(32px,9vw,64px)/1 var(--display);text-transform:uppercase}
+.mapcta span{max-width:28em;color:var(--muted)}
+.mapcta .studio-ver{font-size:13px;color:var(--muted);letter-spacing:.02em;opacity:.9}
+.map-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.map-btn{display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-weight:500;padding:14px 22px;border-radius:999px;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s ease}
+.map-btn.primary{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 16px var(--accent)}
+.map-btn.primary:hover{transform:translateY(-2px);box-shadow:0 0 22px var(--accent)}
+.map-btn.secondary{background:transparent;color:var(--ink);border-color:var(--ink)}
+.map-btn.secondary:hover{background:var(--ink);color:var(--bg)}
+.mapcta:hover b{color:var(--accent)}
+.links{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding:14px 0 30px}
+.link{display:block;text-decoration:none;border:2px solid var(--ink);padding:18px 20px;background:var(--panel)}
+.link:hover{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.link b{display:block;font:700 28px/1.1 var(--display);text-transform:uppercase}
+.link span{font-size:15px;opacity:.85}
+.about{padding:8px 0 22px;border-top:1px solid var(--line)}
+.status{display:inline-block;border:2px solid var(--accent);color:var(--accent);padding:4px 12px;font:700 15px/1.2 var(--display);text-transform:uppercase;margin:18px 0 14px}
+.about h2{font:700 clamp(28px,7vw,44px)/1.05 var(--display);text-transform:uppercase;margin:0 0 12px}
+.about p{max-width:36em;margin:0 0 14px}
+.about h3{font:700 20px/1.2 var(--display);text-transform:uppercase;margin:24px 0 10px}
+
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 47px,color-mix(in srgb,var(--line) 55%,transparent) 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,color-mix(in srgb,var(--line) 55%,transparent) 47px 48px)}
+.status::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin-right:9px;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.5)}}
+header h1{position:relative}
+header h1::after{content:"";display:block;width:96px;height:8px;background:var(--accent);margin-top:18px}
+@media (prefers-reduced-motion:reduce){.status::before{animation:none}}
+
+
+.ar{display:flex;gap:12px;align-items:center}
+footer a{color:var(--muted)}
+
+#login{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:18px}
+#login[hidden]{display:none}
+#lf{background:var(--bg);border:2px solid var(--ink);padding:20px;width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+#lf b{font:700 22px/1.2 var(--display);text-transform:uppercase}
+#lf label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+#lf input{font:inherit;font-size:16px;background:var(--panel);color:var(--ink);border:2px solid var(--ink);padding:10px}
+#lc{background:none;border:2px solid var(--ink);color:var(--ink);padding:10px 18px;border-radius:999px;font:500 16px var(--body);cursor:pointer}
+
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.welcome{position:relative;margin:6px 0 26px;padding:24px 22px;background:var(--panel);border:2px solid var(--line)}
+.welcome::before{content:"";position:absolute;inset:-2px;padding:3px;pointer-events:none;background:conic-gradient(from var(--a),transparent 0 62%,var(--accent) 82%,#fff 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 5s linear infinite;filter:drop-shadow(0 0 7px var(--accent))}
+.welcome h2{font:700 clamp(28px,7.5vw,48px)/1.05 var(--display);text-transform:uppercase;margin:0 0 14px}
+.welcome p{max-width:36em;margin:0 0 12px}
+.uabar{height:8px;width:120px;margin-top:16px;background:linear-gradient(#0057B7 50%,#FFD700 50%)}
+.about .mapbox{margin:18px 0}
+@media (prefers-reduced-motion:reduce){.welcome::before{animation:none}}
+
+h1{text-shadow:0 0 24px color-mix(in srgb,var(--accent) 45%,transparent)}
+header h1::after{box-shadow:0 0 14px var(--accent)}
+.status{box-shadow:0 0 12px color-mix(in srgb,var(--accent) 60%,transparent)}
+.link:hover{box-shadow:0 0 0 2px var(--accent),0 0 22px var(--accent)}
+.map-btn.primary{animation:glow 2.6s ease-in-out infinite}
+.mapcta:hover b{text-shadow:0 0 18px var(--accent)}
+@keyframes glow{50%{box-shadow:0 0 32px var(--accent)}}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.map-btn.primary{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+
+
+.topbar{display:flex;justify-content:flex-end;padding-top:18px}
+.reg{background:transparent;color:var(--ink);border:2px solid var(--accent);padding:10px 20px;font:500 16px var(--body);border-radius:999px;cursor:pointer;box-shadow:0 0 14px color-mix(in srgb,var(--accent) 55%,transparent);transition:background .2s ease,color .2s ease,box-shadow .2s ease}
+.reg:hover{background:var(--accent);color:var(--accent-ink);box-shadow:0 0 24px var(--accent)}
+.lh{margin:0;font-size:14px;color:var(--muted)}
+.lh a{color:var(--accent)}
+
+.reg{position:relative;width:12px;height:12px;padding:0;border:0;border-radius:50%;background:var(--muted);opacity:.45;box-shadow:none;margin:6px 2px}
+.reg::after{content:"";position:absolute;inset:-16px}
+.reg:hover{background:var(--accent);opacity:1;box-shadow:0 0 12px var(--accent)}
+.reg.on{background:var(--accent);opacity:1;box-shadow:0 0 10px var(--accent)}
+
+.link{color:var(--ink)}
+
+#lbtn{background:var(--accent);color:var(--accent-ink);border:0;padding:12px 20px;font:500 16px var(--body);cursor:pointer;border-radius:999px}
+#lsetup{display:flex;flex-direction:column;gap:12px}
+#lsetup[hidden]{display:none}
+#lreset{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+.lh.err{color:var(--accent)}
+.lh.err:empty{display:none}
+.lh a{color:var(--accent)}
+.ed{outline:1px dashed var(--accent);outline-offset:3px;cursor:text}
+#sbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--panel);border-top:2px solid var(--accent);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+#sbar[hidden]{display:none}
+#ssave{background:var(--accent);color:var(--accent-ink);border:0;padding:9px 16px;border-radius:999px;font:500 15px var(--body);cursor:pointer}
+body.adm{padding-bottom:70px}
+
+
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><button type="button" id="reg" class="reg" aria-label="Вход" title="Вход"></button></div>
+  <header>
+    <h1>War Colaps</h1>
+    <p class="lead">Карта военных конфликтов мира с акцентом на Украину.</p>
+  </header>
+
+  <main>
+    <div class="welcome neon">
+      <h2>Добро пожаловать в War Colaps!</h2>
+      <p>Это интерактивная карта самых масштабных военных конфликтов, которые идут сейчас. Главный акцент карты сделан на Украине.</p>
+      <p>Откройте карту ниже: её можно двигать, приближать и изучать регионы самому. А свежие новости выходят в Telegram-канале War Colaps.</p>
+      <div class="uabar" aria-hidden="true"></div>
+    </div>
+    <section class="about" aria-labelledby="about-title">
+      <span class="status">Карта в разработке</span>
+      <h2 id="about-title">О проекте</h2>
+      <p>Карта ещё дорабатывается: новые метки и страны добавляются по мере работы. На неё наносятся самые масштабные военные конфликты, которые идут сейчас.</p>
+    <div class="mapbox">
+      <div class="mapcta">
+        <b>Карта War Colaps</b>
+        <span>Интерактивная карта: можно двигать, приближать и нажимать на метки.</span>
+        <div class="studio-ver">© War Colaps Map Studio 1.0.0 (Beta)</div>
+        <div class="map-btns">
+          <a class="map-btn primary" href="https://warcolaps.github.io/WARcolaps-Map-Editor-/" target="_blank" rel="noopener">Перейти на основную карту (+редактор)</a>
+        </div>
+      </div>
+    </div>
+      <h3>О карте и о мире</h3>
+      <p>Я делаю карту всего мира. Работы много, но мне это очень нравится: я постоянно узнаю новое и улучшаю то, что уже сделал.</p>
+      <p>Больше всего сил я вложил в Мьянму. Эта часть карты проработана особенно тщательно.</p>
+      <p>Нажмите на кнопку карты, чтобы изучить регион самому, а за новостями заходите в Telegram и X.</p>
+    </section>
+
+    <div class="links">
+      <a class="link" href="https://t.me/ColapsWorldWar" target="_blank" rel="noopener"><b>Telegram</b><span>Канал War Colaps</span></a>
+      <a class="link" href="https://x.com/WarColaps" target="_blank" rel="noopener"><b>X (Twitter)</b><span>@WarColaps</span></a>
+    </div>
+  </main>
+
+  <footer>© 2026 War Colaps</footer>
+</div>
+
+<div id="login" hidden><form id="lf"><b>Вход</b><p class="lh" id="lhint"></p><div id="lsetup"><label>Токен GitHub<input id="lt" type="password" autocomplete="off"></label><label>Репозиторий (ник/название)<input id="lr" autocapitalize="off"></label></div><label>Пароль<input id="lp" type="password" autocomplete="off"></label><p id="lerr" class="lh err"></p><div class="ar"><button type="submit" id="lbtn">Войти</button><button type="button" id="lc">Отмена</button><button type="button" id="lreset" hidden>Другой токен</button></div></form></div>
+<div id="sbar" hidden><span>Режим админа: нажмите на текст на странице, чтобы изменить</span><button type="button" id="ssave">Сохранить тексты</button><span id="sst"></span></div>
+<script>
+(function(){
+var P={},tok=null,repo=null;
+try{repo=localStorage.getItem('wc_repo');localStorage.removeItem('wc_tok');}catch(e){}
+function $(i){return document.getElementById(i);}
+// ---- editable site texts ----
+var edEls=[].slice.call(document.querySelectorAll('.lead,.welcome h2,.welcome p,.about > h2,.about > h3,.about > p,.mapcta b,.mapcta span'));
+edEls.forEach(function(e){e.dataset.o=e.textContent;e.addEventListener('keydown',function(ev){if(ev.key==='Enter')ev.preventDefault();});});
+function applySite(){var S=P._site||{};edEls.forEach(function(e){var o=e.dataset.o;e.textContent=S[o]!==undefined?S[o]:o;});}
+function applyAdmin(){var on=!!tok;edEls.forEach(function(e){if(on){e.contentEditable='true';e.classList.add('ed');}else{e.removeAttribute('contenteditable');e.classList.remove('ed');}});$('sbar').hidden=!on;document.body.classList.toggle('adm',on);}
+document.querySelectorAll('.map-btn').forEach(function(a){a.addEventListener('click',function(ev){if(tok)ev.preventDefault();});});
+function load(){return fetch('posts.json?t='+Date.now()).then(function(r){return r.json();}).then(function(j){P=j||{};applySite();}).catch(function(){});}
+// ---- github api ----
+function ge(m){if(/bad credentials/i.test(m))return 'Токен не подошёл. Сбросьте вход и вставьте новый токен.';if(/not accessible/i.test(m))return 'У токена нет права на запись: Contents → Read and write для WarColaps.';if(/^not found/i.test(m))return 'Репозиторий не найден или у токена нет к нему доступа.';return m;}
+function api(path,opt){opt=opt||{};opt.headers={'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json'};return fetch('https://api.github.com/repos/'+repo+'/contents/'+path,opt).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(ge(j.message||String(r.status)));return j;});});}
+function enc(s){return btoa(unescape(encodeURIComponent(s)));}
+function saveJson(){return api('posts.json').then(function(j){return {sha:j.sha,remote:JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,'')))))};});}
+function commit(sha,obj,msg){return api('posts.json',{method:'PUT',body:JSON.stringify({message:msg,content:enc(JSON.stringify(obj,null,1)),sha:sha})});}
+function mutate(fn,msg){return saveJson().then(function(o){var R=o.remote;fn(R);return commit(o.sha,R,msg).then(function(){P=R;});});}
+$('ssave').onclick=function(){var S={};edEls.forEach(function(e){var t=e.textContent.trim(),o=e.dataset.o;if(t&&t!==o)S[o]=t;});var b=$('ssave'),s=$('sst');b.disabled=true;s.textContent='Сохраняю…';
+  mutate(function(R){R._site=S;},'site texts').then(function(){s.textContent='Готово. У всех появится примерно через минуту.';b.disabled=false;}).catch(function(e){s.textContent='Ошибка: '+e.message;b.disabled=false;});};
+// ---- login (token is stored only encrypted with your password) ----
+var lg=$('login'),lt=$('lt'),lr=$('lr'),lp=$('lp'),lerr=$('lerr'),lh=$('lhint'),lsetup=$('lsetup'),lrs=$('lreset'),al=$('reg');
+function mark(){al.title=tok?'Выйти':'Вход';al.setAttribute('aria-label',al.title);al.classList.toggle('on',!!tok);applyAdmin();}
+function hasEnc(){try{return !!localStorage.getItem('wc_enc');}catch(e){return false;}}
+function dk(pw,salt){return crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']).then(function(k){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:200000,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);});}
+function b2s(u){return btoa(String.fromCharCode.apply(null,u));}
+function s2b(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0);});}
+function encTok(pw,t){var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));return dk(pw,salt).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,new TextEncoder().encode(t));}).then(function(c){return JSON.stringify({s:b2s(salt),i:b2s(iv),c:b2s(new Uint8Array(c))});});}
+function decTok(pw,blob){var o=JSON.parse(blob);return dk(pw,s2b(o.s)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:s2b(o.i)},k,s2b(o.c));}).then(function(p){return new TextDecoder().decode(p);});}
+function showLogin(){
+  if(tok){if(confirm('Выйти из режима админа?')){tok=null;mark();}return;}
+  var e=hasEnc();lerr.textContent='';lp.value='';lt.value='';lsetup.hidden=e;lrs.hidden=!e;
+  lh.innerHTML=e?'Введите пароль, чтобы включить режим админа.':'Первый вход на этом устройстве: вставьте токен GitHub и придумайте пароль. Токен сохранится только в зашифрованном виде, сам пароль нигде не хранится. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Создать токен</a> (доступ только к этому репозиторию, право Contents: Read and write).';
+  lr.value=repo||(location.hostname.split('.')[0]+'/'+(location.pathname.split('/')[1]||location.hostname));
+  lg.hidden=false;(e?lp:lt).focus();}
+al.addEventListener('click',function(ev){ev.preventDefault();showLogin();});
+$('lc').onclick=function(){lg.hidden=true;};
+lrs.onclick=function(){try{localStorage.removeItem('wc_enc');}catch(e){}showLogin();};
+function done(){lg.hidden=true;lt.value='';lp.value='';mark();}
+$('lf').addEventListener('submit',function(ev){ev.preventDefault();lerr.textContent='';var pw=lp.value;
+  if(!window.crypto||!crypto.subtle){lerr.textContent='Браузер не поддерживает шифрование. Откройте сайт по https.';return;}
+  if(hasEnc()){decTok(pw,localStorage.getItem('wc_enc')).then(function(t){tok=t;done();}).catch(function(){lerr.textContent='Неверный пароль';});return;}
+  var t=lt.value.trim(),r=lr.value.trim();if(!t||!r){lerr.textContent='Заполните токен и репозиторий';return;}
+  if(pw.length<6){lerr.textContent='Пароль минимум 6 символов';return;}
+  encTok(pw,t).then(function(b){try{localStorage.setItem('wc_enc',b);localStorage.setItem('wc_repo',r);}catch(e){}tok=t;repo=r;done();}).catch(function(){lerr.textContent='Не удалось сохранить';});});
+mark();if(location.hash==='#admin')showLogin();
+load();
+})();
+</script>
+<script>
+(function(){var d=document;d.documentElement.classList.add('js');
+var els=d.querySelectorAll('.welcome,.about > *,.mapbox,.links');
+els.forEach(function(e){e.classList.add('rv');});
+if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');o.unobserve(x.target);}});},{threshold:.12});
+els.forEach(function(e){o.observe(e);});
+setTimeout(function(){els.forEach(function(e){e.classList.add('in');});},2000);
+})();
+</script>
+</body>
+</html>
